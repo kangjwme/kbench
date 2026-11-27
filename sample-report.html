@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KBench · Server Benchmark Report · vm</title>
+<style>
+:root{--bg:#0f1419;--card:#171d24;--line:#26303b;--fg:#d8dee6;--mut:#8593a3;--acc:#4fb3ff;--ok:#5fd38d}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f9;--card:#fff;--line:#e3e8ee;--fg:#1c2430;--mut:#66727f;--acc:#0a6fd6;--ok:#1a8f4c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,"Segoe UI","Noto Sans TC","Noto Sans SC","PingFang TC",sans-serif}
+header{padding:28px 24px 8px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:var(--acc)}
+.meta{color:var(--mut);font-size:13px;margin-top:4px}
+nav{max-width:1100px;margin:12px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:12.5px;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--card)}
+nav a:hover{border-color:var(--acc);color:var(--acc)}
+main{max-width:1100px;margin:auto;padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto}
+section.wide{grid-column:1/-1}
+h2{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:6px}
+td,th{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+table.kv td:first-child{color:var(--mut);white-space:nowrap;width:38%}
+table.grid th{color:var(--mut);font-weight:600;white-space:nowrap}
+table.grid td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mut);font-size:12px;margin:8px 0 0}
+.ok{color:var(--ok)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:30px}
+@media (max-width:540px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1><span>KBench</span> Server Benchmark Report</h1>
+<div class="meta">Host: vm · Mode: Full · Generated: 2026-11-27 17:37:35 CST · v1.2.0</div></header>
+<nav>
+<a href="#sys">System Info</a>
+<a href="#net">Network Info</a>
+<a href="#disk">Disk Usage</a>
+<a href="#speed">Speed Test (Cloudflare, 4 threads)</a>
+<a href="#cpu">CPU Benchmark</a>
+<a href="#mem">Memory Test</a>
+<a href="#io">Disk I/O (dir: /home/user/kbench)</a>
+<a href="#latency">Global Latency (TCP connect, best of 3)</a>
+</nav><main>
+<section id="sys"><h2>System Info</h2>
+<table class="kv">
+<tr><td>Hostname</td><td>vm</td></tr>
+<tr><td>CPU Model</td><td>Intel(R) Xeon(R) Processor @ 2.10GHz</td></tr>
+<tr><td>CPU Cores</td><td>2 threads / 1 socket(s) / 1 thread(s) per core</td></tr>
+<tr><td>CPU Frequency</td><td>2100 MHz</td></tr>
+<tr><td>CPU Cache</td><td>L1d: 96 KiB (2 instances) / L2: 4 MiB (2 instances) / L3: 260 MiB (1 instance)</td></tr>
+<tr><td>AES-NI</td><td><span class="ok">✔ Enabled</span></td></tr>
+<tr><td>VM-x / AMD-V</td><td>✘ Disabled</td></tr>
+<tr><td>Memory</td><td>404.48 MiB used / 7.84 GiB total</td></tr>
+<tr><td>Swap</td><td>Not enabled</td></tr>
+<tr><td>OS</td><td>Ubuntu 24.04.5 LTS</td></tr>
+<tr><td>Kernel</td><td>Linux 6.18.44-fc-v880</td></tr>
+<tr><td>Architecture</td><td>x86_64 (64 Bit)</td></tr>
+<tr><td>Virtualization</td><td>docker</td></tr>
+<tr><td>Package Manager</td><td>apt</td></tr>
+<tr><td>Uptime</td><td>0 days, 0 hours, 20 min</td></tr>
+<tr><td>Load Average</td><td>0.08, 0.25, 0.16</td></tr>
+</table>
+</section>
+<section id="net" class="wide"><h2>Network Info</h2>
+<table class="kv">
+<tr><td>Public IPv4</td><td>160.79.*.*</td></tr>
+<tr><td>Public IPv6</td><td>✘ No connectivity</td></tr>
+<tr><td>ASN / ISP</td><td>AS396982 Google LLC</td></tr>
+<tr><td>Location</td><td>Columbus, Ohio, US</td></tr>
+<tr><td>Cloudflare PoP</td><td>IAD</td></tr>
+<tr><td>TCP Congestion</td><td>bbr (qdisc: pfifo_fast)</td></tr>
+<tr><td>DNS Servers</td><td>8.8.8.8 8.8.4.4 </td></tr>
+<tr><td>Default Interface</td><td>eth0</td></tr>
+</table>
+<table class="grid"><tr>
+<th>Interface</th><th>State</th><th>MTU</th><th>Address</th></tr>
+<tr><td>eth0</td><td>up</td><td>1400</td><td>192.0.*.*</td></tr>
+</table>
+</section>
+<section id="disk" class="wide"><h2>Disk Usage</h2>
+<table class="grid"><tr>
+<th>Filesystem</th><th>Type</th><th>Size</th><th>Used</th><th>Avail</th><th>Use%</th><th>Mounted on</th></tr>
+<tr><td>/dev/vda</td><td>ext4</td><td>252G</td><td>12.2G</td><td>29.9G</td><td>29%</td><td>/</td></tr>
+<tr><td>/dev/vdc</td><td>ext4</td><td>418M</td><td>382M</td><td>27.8M</td><td>94%</td><td>/opt/data</td></tr>
+<tr><td>/dev/vdd</td><td>ext4</td><td>48.5M</td><td>31.8M</td><td>15.7M</td><td>68%</td><td>/opt/env-runner</td></tr>
+<tr><td>…jtD:/mnt/attach/outputs</td><td>fuse.rclo…</td><td>1.0P</td><td>0B</td><td>1.0P</td><td>0%</td><td>/mnt/attach/outputs</td></tr>
+</table>
+<table class="kv">
+<tr><td>Local disks total</td><td>12.56 GiB used / 252.43 GiB total</td></tr>
+<tr><td>Root inodes</td><td>314678 / 16777216 (2%)</td></tr>
+</table>
+<table class="grid"><tr>
+<th>Disk</th><th>Size</th><th>Type</th><th>Model</th></tr>
+<tr><td>vda</td><td>256.00 GiB</td><td>HDD/virtual</td><td>-</td></tr>
+<tr><td>vdb</td><td>9.50 MiB</td><td>HDD/virtual</td><td>-</td></tr>
+<tr><td>vdc</td><td>418.88 MiB</td><td>HDD/virtual</td><td>-</td></tr>
+<tr><td>vdd</td><td>49.50 MiB</td><td>HDD/virtual</td><td>-</td></tr>
+<tr><td>vde</td><td>752.00 KiB</td><td>HDD/virtual</td><td>-</td></tr>
+<tr><td>vdf</td><td>5.85 MiB</td><td>HDD/virtual</td><td>-</td></tr>
+</table>
+</section>
+<section id="speed"><h2>Speed Test (Cloudflare, 4 threads)</h2>
+<table class="kv">
+<tr><td>Latency (TCP)</td><td>0.10 ms</td></tr>
+<tr><td>Jitter</td><td>0.01 ms</td></tr>
+<tr><td>Download</td><td><span class="ok">1.14 Gbps</span></td></tr>
+<tr><td>Upload</td><td><span class="ok">482.81 Mbps</span></td></tr>
+</table>
+<p class="note">Note: HTTP speed depends on the Cloudflare PoP and thread count; for reference only</p>
+<p class="note">⚠ HTTP(S) proxy detected; latency/speed may reflect the proxy, not this host</p>
+</section>
+<section id="cpu"><h2>CPU Benchmark</h2>
+<table class="kv">
+<tr><td>sysbench 1 thread</td><td><span class="ok">889.52 events/s</span></td></tr>
+<tr><td>sysbench 2 threads</td><td><span class="ok">1613.10 events/s</span></td></tr>
+<tr><td>AES-256-GCM 1 core</td><td><span class="ok">11.73 GB/s</span></td></tr>
+<tr><td>SHA-256 1 core</td><td><span class="ok">1.34 GB/s</span></td></tr>
+<tr><td>AES-256-GCM 2 cores</td><td><span class="ok">20.59 GB/s</span></td></tr>
+</table>
+</section>
+<section id="mem"><h2>Memory Test</h2>
+<table class="kv">
+<tr><td>sysbench write</td><td><span class="ok">23585.82 MiB/sec</span></td></tr>
+<tr><td>sysbench read</td><td><span class="ok">29975.51 MiB/sec</span></td></tr>
+<tr><td>tmpfs write (1024MB)</td><td><span class="ok">2.35 GB/s</span></td></tr>
+<tr><td>tmpfs read (1024MB)</td><td><span class="ok">5.34 GB/s</span></td></tr>
+<tr><td>Kernel memory copy</td><td><span class="ok">38.35 GB/s</span></td></tr>
+</table>
+</section>
+<section id="io" class="wide"><h2>Disk I/O (dir: /home/user/kbench)</h2>
+<table class="grid"><tr>
+<th>Block</th><th>Read (IOPS)</th><th>Write (IOPS)</th><th>Total (IOPS)</th></tr>
+<tr><td>4k</td><td>426.8 MB/s (104188)</td><td>426.6 MB/s (104156)</td><td>853.4 MB/s (208344)</td></tr>
+<tr><td>64k</td><td>1.00 GB/s (15307)</td><td>1.00 GB/s (15318)</td><td>2.01 GB/s (30625)</td></tr>
+<tr><td>512k</td><td>1.22 GB/s (2322)</td><td>1.22 GB/s (2335)</td><td>2.44 GB/s (4657)</td></tr>
+<tr><td>1m</td><td>1.39 GB/s (1325)</td><td>1.40 GB/s (1332)</td><td>2.79 GB/s (2657)</td></tr>
+</table>
+<p class="note">fio random R/W 50/50, iodepth=64, 2 jobs</p>
+</section>
+<section id="latency" class="wide"><h2>Global Latency (TCP connect, best of 3)</h2>
+<table class="grid"><tr>
+<th>Node</th><th>Host</th><th>Latency</th></tr>
+<tr><td>Cloudflare Anycast</td><td>1.1.1.1</td><td>0.3 ms</td></tr>
+<tr><td>Google DNS</td><td>8.8.8.8</td><td>0.3 ms</td></tr>
+<tr><td>Taipei (HiNet)</td><td>www.hinet.net</td><td>Timeout</td></tr>
+<tr><td>Tokyo (Linode)</td><td>speedtest.tokyo2.linode.com</td><td>1.2 ms</td></tr>
+<tr><td>Singapore (Linode)</td><td>speedtest.singapore.linode.com</td><td>1.5 ms</td></tr>
+<tr><td>Frankfurt (Linode)</td><td>speedtest.frankfurt.linode.com</td><td>1.5 ms</td></tr>
+<tr><td>London (Linode)</td><td>speedtest.london.linode.com</td><td>1.3 ms</td></tr>
+<tr><td>US West, Fremont (Linode)</td><td>speedtest.fremont.linode.com</td><td>1.3 ms</td></tr>
+<tr><td>US East, Newark (Linode)</td><td>speedtest.newark.linode.com</td><td>1.4 ms</td></tr>
+</table>
+<p class="note">⚠ HTTP(S) proxy detected; latency/speed may reflect the proxy, not this host</p>
+</section>
+</main>
+<footer>Generated by KBench v1.2.0 · Ubuntu 24.04.5 LTS (linux) · apt</footer>
+</body></html>
