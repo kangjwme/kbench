@@ -223,13 +223,11 @@ anykey|Press any key to return...|按任意鍵返回...|按任意键返回...
 # ---- menus
 tab_main|Main|主選單|主菜单
 tab_custom|Custom|自訂項目|自定义项目
-tab_third|3rd-party|第三方腳本|第三方脚本
 tab_settings|Settings|設定|设置
 st_line|HTML: %s · Mask IP: %s · I/O dir: %s · Lang: %s|HTML 輸出: %s ・ 遮蔽 IP: %s ・ IO 目錄: %s ・ 語言: %s|HTML 输出: %s ・ 隐藏 IP: %s ・ IO 目录: %s ・ 语言: %s
 mm_quick|System + network + disk usage + speed test (~30 s)|硬體資訊 + 網路資訊 + 硬碟使用 + 網速 (約 30 秒)|硬件信息 + 网络信息 + 硬盘使用 + 网速 (约 30 秒)
-mm_full|Quick + CPU + memory + disk I/O + global latency (~3-5 min)|快速檢測 + CPU 跑分 + 記憶體 + 磁碟 IO + 全球延遲 (約 3~5 分鐘)|快速检测 + CPU 跑分 + 内存 + 磁盘 IO + 全球延迟 (约 3~5 分钟)
+mm_full|Everything except the optional tests: system, network, IP quality, unlock, speed, iperf3, CPU, memory, disk I/O, latency, China routes (~5-8 min)|除選用項目外全部執行：系統、網路、IP 品質、解鎖、測速、iperf3、CPU、記憶體、磁碟 IO、延遲、三網路由 (約 5~8 分鐘)|除可选项目外全部运行：系统、网络、IP 质量、解锁、测速、iperf3、CPU、内存、磁盘 IO、延迟、三网路由 (约 5~8 分钟)
 mm_custom|Pick individual tests|自行勾選要執行的單項測試|自行勾选要执行的单项测试
-mm_third|YABS / bench.sh / ECS / NodeQuality|YABS / bench.sh / 融合怪 / NodeQuality|YABS / bench.sh / 融合怪 / NodeQuality
 mm_settings|HTML output, IP masking, test dir, language|HTML 輸出、IP 遮蔽、測試目錄、語言|HTML 输出、IP 隐藏、测试目录、语言
 mm_view|View last results|檢視上次結果|查看上次结果
 mm_quit|Quit|離開|退出
@@ -237,9 +235,7 @@ mm_prompt|Select (Tab/→ next tab): |請選擇 (Tab/→ 切換分頁): |请选�
 tag_quick|quick|快速|快速
 tag_full|full|完整|完整
 tag_opt|optional|選用|可选
-cu_help|[1-9] Toggle  [a] Select all  [c] Clear  [r/Enter] Run  [b] Back|[1-9] 切換  [a] 全選  [c] 清除  [r/Enter] 執行  [b] 返回|[1-9] 切换  [a] 全选  [c] 清除  [r/Enter] 运行  [b] 返回
-tp_warn|These community scripts are downloaded and executed with your current privileges.|這些是社群常用的外部腳本，會從網路下載並以目前權限執行。|这些是社区常用的外部脚本，会从网络下载并以当前权限执行。
-tp_confirm|Run "%s"? [y/N] |確定執行「%s」? [y/N] |确定执行「%s」? [y/N]
+cu_help|Type test numbers to toggle (e.g. 1 3 12)  [a] all  [c] clear  [r/Enter] run  [b] back|輸入項目編號切換 (例如 1 3 12)  [a] 全選  [c] 清除  [r/Enter] 執行  [b] 返回|输入项目编号切换 (例如 1 3 12)  [a] 全选  [c] 清除  [r/Enter] 运行  [b] 返回
 back|[b] Back |[b] 返回 |[b] 返回
 se_html|HTML output|HTML 輸出|HTML 输出
 se_mask|Mask public IP|遮蔽公網 IP|隐藏公网 IP
@@ -277,7 +273,7 @@ nt_io_cache|Read speed may include the OS page cache on this platform|此平台�
 v_gb_linux|The Geekbench CLI test is only supported on Linux|Geekbench CLI 測試僅支援 Linux|Geekbench CLI 测试仅支持 Linux
 e_os|Unsupported OS: %s (supported: Linux, macOS, FreeBSD, OpenBSD, NetBSD)|不支援的作業系統: %s (支援 Linux、macOS、FreeBSD、OpenBSD、NetBSD)|不支持的操作系统: %s (支持 Linux、macOS、FreeBSD、OpenBSD、NetBSD)
 se_deps|Install bench tools|安裝測試工具|安装测试工具
-se_deps_v|curl / sysbench / fio / smartmontools via %s|透過 %s 安裝 curl / sysbench / fio / smartmontools|通过 %s 安装 curl / sysbench / fio / smartmontools
+se_deps_v|curl / sysbench / fio / smartmontools / iperf3 / traceroute via %s|透過 %s 安裝 curl / sysbench / fio / smartmontools / iperf3 / traceroute|通过 %s 安装 curl / sysbench / fio / smartmontools / iperf3 / traceroute
 dp_none|All optional tools are already installed|所有選用工具都已安裝|所有可选工具都已安装
 dp_nopm|No supported package manager found. Please install manually: %s|找不到支援的套件管理器，請手動安裝: %s|找不到支持的包管理器，请手动安装: %s
 dp_noroot|Root privileges are required (run as root, or install sudo / doas)|需要 root 權限 (請以 root 執行，或安裝 sudo / doas)|需要 root 权限 (请以 root 运行，或安装 sudo / doas)
@@ -294,11 +290,75 @@ nt_smart_hint|Install smartmontools (-i, or answer Y when asked) to show total b
 nt_smart_none|SMART data unavailable (virtual disk, RAID controller, USB bridge or missing root permission)|無法讀取 SMART (虛擬磁碟、RAID 卡、USB 外接盒或沒有 root 權限)|无法读取 SMART (虚拟磁盘、RAID 卡、USB 外接盒或没有 root 权限)
 dp_ok|✔ Installed %s|✔ 已安裝 %s|✔ 已安装 %s
 dp_fail|✘ Could not install %s (not in the default repositories?)|✘ 無法安裝 %s (預設套件庫可能沒有)|✘ 无法安装 %s (默认软件源可能没有)
-u_i|-i, --install-deps  permanently install curl / sysbench / fio / smartmontools|-i, --install-deps  永久安裝 curl / sysbench / fio / smartmontools|-i, --install-deps  永久安装 curl / sysbench / fio / smartmontools
+u_i|-i, --install-deps  permanently install curl / sysbench / fio / smartmontools / iperf3 / traceroute|-i, --install-deps  永久安裝 curl / sysbench / fio / smartmontools / iperf3 / traceroute|-i, --install-deps  永久安装 curl / sysbench / fio / smartmontools / iperf3 / traceroute
 u_k|-k, --keep-deps     keep tools that KBench installed itself (default: remove on exit)|-k, --keep-deps     保留 KBench 自動安裝的工具 (預設結束時移除)|-k, --keep-deps     保留 KBench 自动安装的工具 (默认退出时移除)
 u_nd|    --no-deps       never install missing tools automatically|    --no-deps       不要自動安裝缺少的工具|    --no-deps       不要自动安装缺少的工具
 u_y|-y, --yes           answer yes to install prompts|-y, --yes           安裝提示一律回答 yes|-y, --yes           安装提示一律回答 yes
 none|none|無|无
+n_ipq|IP Quality|IP 品質|IP 质量
+n_unlock|Streaming & AI Unlock|串流與 AI 解鎖|流媒体与 AI 解锁
+n_route|China Routes|三網回程路由|三网回程路由
+n_multi|Multi-region Download|多地區下載|多地区下载
+n_iperf|iperf3 Bandwidth|iperf3 頻寬|iperf3 带宽
+d_ipq|IP type/risk flags, rDNS, BGP prefix, Google CAPTCHA, DNSBL blacklists, outbound mail ports|IP 類型/風險標記、反向解析、BGP 前綴、Google 驗證碼、DNSBL 黑名單、郵件埠連通性|IP 类型/风险标记、反向解析、BGP 前缀、Google 验证码、DNSBL 黑名单、邮件端口连通性
+d_unlock|Netflix, YouTube Premium, ChatGPT, Claude, Gemini, Bilibili, Steam region|Netflix、YouTube Premium、ChatGPT、Claude、Gemini、嗶哩嗶哩、Steam 地區|Netflix、YouTube Premium、ChatGPT、Claude、Gemini、哔哩哔哩、Steam 地区
+d_route|Latency + traceroute AS path to China Telecom/Unicom/Mobile (CN2, 9929, CMIN2 detection)|到電信/聯通/移動的延遲與路由 AS 路徑 (辨識 CN2、9929、CMIN2)|到电信/联通/移动的延迟与路由 AS 路径 (识别 CN2、9929、CMIN2)
+d_multi|Single-connection download from Vultr, Hetzner and OVH regions (bench.sh style)|從 Vultr、Hetzner、OVH 各地區單線程下載 (類似 bench.sh)|从 Vultr、Hetzner、OVH 各地区单线程下载 (类似 bench.sh)
+d_iperf|iperf3 upload/download against public servers worldwide (YABS style)|對全球公開 iperf3 伺服器測上傳/下載 (類似 YABS)|对全球公开 iperf3 服务器测上传/下载 (类似 YABS)
+k_iptype|IP type|IP 類型|IP 类型
+v_ip_hosting|Datacenter / hosting|資料中心 / 主機代管|数据中心 / 主机托管
+v_ip_mobile|Mobile network|行動網路|移动网络
+v_ip_proxy|Proxy / VPN flagged|被標記為代理 / VPN|被标记为代理 / VPN
+v_ip_res|Residential / business|住宅 / 商業寬頻|住宅 / 商业宽带
+k_rdns|Reverse DNS|反向解析|反向解析
+k_bgp|BGP prefix|BGP 前綴|BGP 前缀
+k_gsearch|Google Search|Google 搜尋|Google 搜索
+v_g_ok|✔ Normal|✔ 正常|✔ 正常
+v_g_captcha|✘ CAPTCHA required (IP flagged)|✘ 要求驗證碼 (IP 被標記)|✘ 要求验证码 (IP 被标记)
+k_dnsbl|DNSBL blacklists|DNSBL 黑名單|DNSBL 黑名单
+v_dnsbl_clean|✔ Not listed (%s lists checked)|✔ 未被列入 (檢查 %s 個清單)|✔ 未被列入 (检查 %s 个列表)
+v_dnsbl_listed|✘ Listed on: %s|✘ 被列入: %s|✘ 被列入: %s
+nt_dnsbl_ref|Query refused by %s (public resolver blocked), not counted|%s 拒絕查詢 (公用解析器被擋)，未計入|%s 拒绝查询 (公用解析器被挡)，未计入
+sp_dnsbl|Checking DNS blacklists...|檢查 DNS 黑名單中...|检查 DNS 黑名单中...
+sp_mail|Probing mail ports...|檢測郵件埠中...|检测邮件端口中...
+th_provider|Provider|服務商|服务商
+v_mail_ok|✔ Open|✔ 通|✔ 通
+v_mail_no|✘ Blocked|✘ 不通|✘ 不通
+nt_mail|Outbound TCP connect to the providers' mail servers; many hosts block port 25|測試對外連到各服務商郵件伺服器的 TCP 連線，許多主機商會封鎖 25 埠|测试对外连到各服务商邮件服务器的 TCP 连接，许多主机商会封锁 25 端口
+th_service|Service|服務|服务
+th_status|Status|狀態|状态
+th_region|Region / detail|地區 / 說明|地区 / 说明
+v_unlocked|✔ Unlocked|✔ 解鎖|✔ 解锁
+v_blocked|✘ Blocked|✘ 封鎖|✘ 封锁
+v_partial|◐ Partial|◐ 部分|◐ 部分
+v_unknown2|? Unknown|? 未知|? 未知
+v_nf_full|Full library|完整片庫|完整片库
+v_nf_none|Originals only / restricted|僅自製劇或受限|仅自制剧或受限
+sp_unlock|Probing streaming and AI services...|檢測串流與 AI 服務中...|检测流媒体与 AI 服务中...
+nt_unlock|Heuristic probes of each service's public endpoints; results can change when services update|依各服務公開端點判斷，服務更新後結果可能改變|依各服务公开端点判断，服务更新后结果可能改变
+w_no_traceroute|traceroute not found, route analysis skipped (install it with -i)|找不到 traceroute，略過路由分析 (可用 -i 安裝)|找不到 traceroute，略过路由分析 (可用 -i 安装)
+sp_route|Probing routes to China (parallel)...|探測到中國的路由中 (平行)...|探测到中国的路由中 (并行)...
+th_target|Target|目標|目标
+th_loss|Loss|遺失|丢包
+th_routecls|Line type|線路類型|线路类型
+th_aspath|AS path|AS 路徑|AS 路径
+c_ct|China Telecom|中國電信|中国电信
+c_cu|China Unicom|中國聯通|中国联通
+c_cm|China Mobile|中國移動|中国移动
+city_bj|Beijing|北京|北京
+city_sh|Shanghai|上海|上海
+city_gz|Guangzhou|廣州|广州
+nt_route|Traceroute from this server towards China; the line type is judged from the first China-side AS on the visible path. ICMP may be filtered at the destination|從本機往中國的 traceroute，線路類型依路徑上第一個中國側 AS 判斷；目的地可能封鎖 ICMP|从本机往中国的 traceroute，线路类型依路径上第一个中国侧 AS 判断；目的地可能封锁 ICMP
+th_loc|Location|地點|地点
+th_dl|Download|下載|下载
+th_up|Upload|上傳|上传
+sp_multi|Downloading from %s...|從 %s 下載中...|从 %s 下载中...
+nt_multi|Single connection, first 30 MB, at most 8 s per location; distant locations are latency-bound|單一連線、前 30 MB、每地點最多 8 秒；遠距離節點受延遲限制|单一连接、前 30 MB、每地点最多 8 秒；远距离节点受延迟限制
+w_no_iperf|iperf3 not found, test skipped (install it with -i)|找不到 iperf3，略過測試 (可用 -i 安裝)|找不到 iperf3，略过测试 (可用 -i 安装)
+sp_iperf|iperf3 %s...|iperf3 %s 測試中...|iperf3 %s 测试中...
+nt_iperf|iperf3 -P 4, 5 s per direction against public servers; a busy server may fail or be slow|iperf3 -P 4，每方向 5 秒，公開伺服器忙碌時可能失敗或偏慢|iperf3 -P 4，每方向 5 秒，公开服务器忙碌时可能失败或偏慢
+u_j|-j, --json FILE     export results as JSON|-j, --json FILE     將結果匯出成 JSON|-j, --json FILE     将结果导出为 JSON
+r_json|JSON export: %s|JSON 匯出: %s|JSON 导出: %s
 CATALOG
 unset _k _en _tw _cn
 
@@ -328,15 +388,16 @@ L() {
 # -----------------------------------------------------------------------------
 # Test registry & options
 # -----------------------------------------------------------------------------
-TEST_IDS=(sys net disk speed cpu mem io latency ookla gb)
+TEST_IDS=(sys net ipq unlock disk speed multi iperf cpu mem io latency route ookla gb)
 QUICK_SET=(sys net disk speed)
-FULL_SET=(sys net disk speed cpu mem io latency)
+FULL_SET=(sys net ipq unlock disk speed multi iperf cpu mem io latency route)
 
 HTML_OUT=""
 MASK_IP=0
 INTERACTIVE=1
 PAGER=1
 ASSUME_YES=0
+JSON_OUT=""
 KEEP_DEPS=0
 NO_DEPS=0
 DEPS_PRIV=""
@@ -533,7 +594,7 @@ detect_platform() {
 pkg_label() { local p=${PKG_MGR:-}; p=${p/apt-get/apt}; p=${p/xbps-install/xbps}; printf '%s' "${p:-$(L none)}"; }
 tools_line() {
     local t out=""
-    for t in curl sysbench fio smartctl; do
+    for t in curl sysbench fio smartctl iperf3 traceroute; do
         if has "$t"; then out+="$t ${C_GRN}✔${C_RST}${C_DIM} "; else out+="$t ${C_RED}✘${C_RST}${C_DIM} "; fi
     done
     printf '%s' "$out"
@@ -543,7 +604,7 @@ platform_label() { printf '%s (%s%s) · %s' "$OS_NAME" "$OS_TYPE" "${OS_ENV:+, $
 # -----------------------------------------------------------------------------
 # Optional tool installation through the native package manager
 # -----------------------------------------------------------------------------
-missing_tools() { local t out=""; for t in curl sysbench fio smartctl; do has "$t" || out+="$t "; done; printf '%s' "${out% }"; }
+missing_tools() { local t out=""; for t in curl sysbench fio smartctl iperf3 traceroute; do has "$t" || out+="$t "; done; printf '%s' "${out% }"; }
 
 pkg_install() {  # pkg_install <priv-cmd|""> <package>
     local priv=$1 p=$2
@@ -644,14 +705,18 @@ smart_wanted() {
 need_tools() {
     local id t out=""
     for id in "$@"; do
-        t=""
+        local want=""
         case $id in
-            net|speed|latency|ookla|gb) t=curl ;;
-            cpu|mem) t=sysbench ;;
-            io) t=fio ;;
-            disk) smart_wanted && t=smartctl ;;
+            net|speed|latency|ookla|gb|ipq|unlock|multi) want=curl ;;
+            cpu|mem) want=sysbench ;;
+            io) want=fio ;;
+            disk) smart_wanted && want=smartctl ;;
+            route) want="curl traceroute" ;;
+            iperf) want="curl iperf3" ;;
         esac
-        [[ -n $t ]] && ! has "$t" && [[ " $out " != *" $t "* ]] && out+="$t "
+        for t in $want; do
+            has "$t" || [[ " $out " == *" $t "* ]] || out+="$t "
+        done
     done
     printf '%s' "${out% }"
 }
@@ -1440,6 +1505,468 @@ test_gb() {
 }
 
 # =============================================================================
+# Shared helpers for the network modules (work without dig / nc / jq)
+# =============================================================================
+UA_BROWSER='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+jstr()  { grep -oE "\"$1\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | head -n1 | sed -E "s/^\"$1\"[[:space:]]*:[[:space:]]*\"//; s/\"\$//"; }
+jbool() { grep -oE "\"$1\"[[:space:]]*:[[:space:]]*(true|false)" | head -n1 | sed -E 's/.*:[[:space:]]*//'; }
+
+run_to() {  # run_to <seconds> cmd... : run cmd, kill it after <seconds> (no coreutils timeout needed)
+    local t=$1 pid i; shift
+    "$@" & pid=$!
+    for ((i = 0; i < t * 10; i++)); do
+        kill -0 "$pid" 2>/dev/null || { wait "$pid"; return; }
+        sleep 0.1
+    done
+    disown "$pid" 2>/dev/null; kill "$pid" 2>/dev/null
+    return 124
+}
+
+# tcp_open <host> <port> [seconds]: can we complete an IPv4 TCP handshake?
+# curl's telnet:// scheme only connects, and %{time_connect} is non-zero exactly when the handshake worked
+# (bash's /dev/tcp tries IPv6 first and can hang on hosts without IPv6 routes).
+tcp_open() {
+    local t
+    if has curl; then
+        t=$(curl -4 -s -o /dev/null --connect-timeout "${3:-4}" -m "${3:-4}" -w '%{time_connect}' "telnet://$1:$2" </dev/null 2>/dev/null)
+        awk -v t="${t:-0}" 'BEGIN{exit !(t + 0 > 0)}'
+    else
+        run_to "${3:-4}" bash -c "exec 3<>/dev/tcp/$1/$2" >/dev/null 2>&1
+    fi
+}
+
+# dns_query <name> <A|TXT>: answers one per line. Uses dig, host or nslookup when present,
+# otherwise Cloudflare DNS-over-HTTPS (so no extra package is ever required).
+dns_query() {
+    local n=$1 t=$2
+    if has dig; then
+        dig +short +time=3 +tries=1 "$t" "$n" 2>/dev/null | grep -v '^;' | tr -d '"'
+    elif has host; then
+        host -W 3 -t "$t" "$n" 2>/dev/null | awk '/has address/{print $NF} /descriptive text/{sub(/^.*descriptive text /,""); gsub(/"/,""); print}'
+    elif has nslookup; then
+        if [[ $t == TXT ]]; then nslookup -type=TXT "$n" 2>/dev/null | sed -n 's/.*text = //p' | tr -d '"'
+        else nslookup -type=A "$n" 2>/dev/null | awk '/^Name:/{f=1} f && /^Address/{print $NF}'; fi
+    elif has curl; then
+        curl -s -m 5 -H 'accept: application/dns-json' "https://cloudflare-dns.com/dns-query?name=$n&type=$t" 2>/dev/null \
+            | grep -oE '"data":"[^"]*"' | sed -E 's/^"data":"//; s/"$//' | tr -d '\\"'
+    fi
+}
+
+is_public_v4() {
+    [[ $1 =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+    local a b; IFS=. read -r a b _ <<<"$1"
+    (( a == 10 || a == 127 || a == 0 || a >= 224 )) && return 1
+    (( a == 172 && b >= 16 && b <= 31 )) && return 1
+    (( a == 192 && b == 168 )) && return 1
+    (( a == 169 && b == 254 )) && return 1
+    (( a == 100 && b >= 64 && b <= 127 )) && return 1
+    return 0
+}
+
+asn_of() {  # asn_of <ipv4> -> origin AS number via Team Cymru DNS
+    local a b c d txt
+    IFS=. read -r a b c d <<<"$1"
+    txt=$(dns_query "$d.$c.$b.$a.origin.asn.cymru.com" TXT | head -n1)
+    txt=$(awk '{print $1}' <<<"${txt%%|*}")
+    [[ $txt =~ ^[0-9]+$ ]] && printf '%s' "$txt"
+}
+
+# =============================================================================
+# Test: IP quality  (type / risk flags, rDNS, BGP, Google, DNSBL, mail ports)
+# =============================================================================
+DNSBL_LIST=(zen.spamhaus.org b.barracudacentral.org bl.spamcop.net psbl.surriel.com dnsbl-1.uceprotect.net all.s5h.net cbl.abuseat.org dnsbl.dronebl.org)
+MAIL_TARGETS=(
+    "Gmail|gmail-smtp-in.l.google.com|smtp.gmail.com|smtp.gmail.com"
+    "Outlook|outlook-com.olc.protection.outlook.com|-|smtp-mail.outlook.com"
+    "Yahoo|mta5.am0.yahoodns.net|smtp.mail.yahoo.com|smtp.mail.yahoo.com"
+    "QQ Mail|mx3.qq.com|smtp.qq.com|smtp.qq.com"
+    "163 Mail|163mx01.mxmail.netease.com|smtp.163.com|smtp.163.com"
+)
+
+dnsbl_scan() {  # dnsbl_scan <reversed-ip>: prints "listed|name" / "refused|name" / "clean|name"
+    local rev=$1 i r
+    for i in "${!DNSBL_LIST[@]}"; do
+        ( dns_query "$rev.${DNSBL_LIST[i]}" A | head -n1 >"$WORKDIR/bl.$i" ) &
+    done
+    wait
+    for i in "${!DNSBL_LIST[@]}"; do
+        r=$(cat "$WORKDIR/bl.$i" 2>/dev/null)
+        if [[ $r == 127.255.255.* ]]; then echo "refused|${DNSBL_LIST[i]}"
+        elif [[ $r == 127.* ]]; then echo "listed|${DNSBL_LIST[i]}"
+        else echo "clean|${DNSBL_LIST[i]}"; fi
+    done
+}
+
+mail_scan() {
+    local e pi=0 name h25 h465 h587
+    for e in "${MAIL_TARGETS[@]}"; do
+        IFS='|' read -r name h25 h465 h587 <<<"$e"
+        [[ $h25  != - ]] && ( tcp_open "$h25"  25  4 && echo 1 || echo 0 ) >"$WORKDIR/ml.$pi.25"  &
+        [[ $h465 != - ]] && ( tcp_open "$h465" 465 4 && echo 1 || echo 0 ) >"$WORKDIR/ml.$pi.465" &
+        [[ $h587 != - ]] && ( tcp_open "$h587" 587 4 && echo 1 || echo 0 ) >"$WORKDIR/ml.$pi.587" &
+        pi=$((pi + 1))
+    done
+    wait
+}
+
+test_ipq() {
+    sec ipq "$(L n_ipq)"
+    has curl || { warn "$(L w_need_curl)"; return; }
+    local ip j hosting proxy mobile typ col rdns dip r pfx asn holder gs
+    ip=$(sed -n 's/^ip=//p' <<<"$(cf_trace 4)")
+    [[ -z $ip ]] && ip=$(curl -4 -s -m 6 https://api.ipify.org 2>/dev/null)
+    if [[ -z $ip ]]; then kv "$(L k_ipv4)" "$(L v_noconn)" "$C_RED"; return; fi
+    kv "$(L k_ipv4)" "$(mask_ip "$ip")"
+
+    j=$(curl -s -m 8 "http://ip-api.com/json/$ip?fields=status,mobile,proxy,hosting,reverse" 2>/dev/null)
+    if [[ $(jstr status <<<"$j") == success ]]; then
+        hosting=$(jbool hosting <<<"$j"); proxy=$(jbool proxy <<<"$j"); mobile=$(jbool mobile <<<"$j")
+        typ=$(L v_ip_res); col=$C_GRN
+        [[ $mobile == true ]] && { typ=$(L v_ip_mobile); col=$C_GRN; }
+        [[ $hosting == true ]] && { typ=$(L v_ip_hosting); col=$C_YLW; }
+        [[ $proxy == true ]] && { typ="$typ · $(L v_ip_proxy)"; col=$C_RED; }
+        kv "$(L k_iptype)" "$typ" "$col"
+        rdns=$(jstr reverse <<<"$j")
+        # PTR names often embed the address (1-2-3-4.isp.net): hide that too when masking
+        if (( MASK_IP )); then
+            dip=${ip//./-}
+            rdns=${rdns//$dip/*-*-*-*}; rdns=${rdns//$ip/*.*.*.*}
+        fi
+        kv "$(L k_rdns)" "$(mask_text "${rdns:--}")"
+    fi
+
+    r=$(curl -s -m 8 "https://stat.ripe.net/data/prefix-overview/data.json?resource=$ip" 2>/dev/null)
+    pfx=$(grep -oE '"resource":"[^"]*"' <<<"$r" | head -n1 | sed -E 's/.*:"//; s/"$//')
+    asn=$(grep -oE '"asn":[0-9]+' <<<"$r" | head -n1 | cut -d: -f2)
+    holder=$(jstr holder <<<"$r")
+    [[ -n $pfx ]] && kv "$(L k_bgp)" "$(mask_text "$pfx") · AS${asn} ${holder}"
+
+    gs=$(curl -4 -s -m 8 -A "$UA_BROWSER" -o /dev/null -w '%{http_code} %{url_effective}' -L 'https://www.google.com/search?q=kbench&hl=en' 2>/dev/null)
+    if [[ $gs == 000* ]]; then :
+    elif [[ $gs == 429* || $gs == *"/sorry/"* ]]; then kv "$(L k_gsearch)" "$(L v_g_captcha)" "$C_RED"
+    else kv "$(L k_gsearch)" "$(L v_g_ok)" "$C_GRN"; fi
+
+    # DNSBL (IPv4)
+    local rev out listed="" refused="" total=0 clean=0 line
+    rev=$(awk -F. '{print $4"."$3"."$2"."$1}' <<<"$ip")
+    out=$(spinner_run "$(L sp_dnsbl)" dnsbl_scan "$rev")
+    while IFS='|' read -r line r; do
+        case $line in
+            listed)  listed+="$r "; total=$((total + 1)) ;;
+            refused) refused+="$r " ;;
+            clean)   total=$((total + 1)); clean=$((clean + 1)) ;;
+        esac
+    done <<<"$out"
+    if [[ -n $listed ]]; then kv "$(L k_dnsbl)" "$(L v_dnsbl_listed "${listed% }")" "$C_RED"
+    elif (( total > 0 )); then kv "$(L k_dnsbl)" "$(L v_dnsbl_clean "$total")" "$C_GRN"
+    else kv "$(L k_dnsbl)" "$(L unknown)"; fi
+    [[ -n $refused ]] && note "$(L nt_dnsbl_ref "${refused% }")"
+
+    # outbound mail ports
+    spinner_run "$(L sp_mail)" mail_scan
+    echo
+    tbl_head 12,10,10,10 "$(L th_provider)" "25" "465" "587"
+    local pi=0 e name p cells
+    for e in "${MAIL_TARGETS[@]}"; do
+        name=${e%%|*}; cells=()
+        for p in 25 465 587; do
+            if [[ ! -e $WORKDIR/ml.$pi.$p ]]; then cells+=("-")
+            elif [[ $(cat "$WORKDIR/ml.$pi.$p") == 1 ]]; then cells+=("$(L v_mail_ok)"); else cells+=("$(L v_mail_no)"); fi
+        done
+        tbl_row "$name" "${cells[@]}"
+        pi=$((pi + 1))
+    done
+    note "$(L nt_mail)"
+}
+
+# =============================================================================
+# Test: Streaming & AI unlock  (heuristic probes of public endpoints)
+# Each ul_* prints "<ok|no|part|unk>|<detail>"
+# =============================================================================
+ul_curl() { curl -4 -s -m 8 -A "$UA_BROWSER" "$@" 2>/dev/null; }
+
+ul_netflix() {
+    local a b ca cb reg
+    a=$(curl -4 -sL -m 8 -A "$UA_BROWSER" -o /dev/null -w '%{http_code} %{url_effective}' https://www.netflix.com/title/81280792 2>/dev/null)
+    b=$(curl -4 -sL -m 8 -A "$UA_BROWSER" -o /dev/null -w '%{http_code} %{url_effective}' https://www.netflix.com/title/70143836 2>/dev/null)
+    ca=${a%% *}; cb=${b%% *}
+    if [[ $ca == 000 && $cb == 000 ]]; then echo "unk|"; return; fi
+    reg=$(sed -nE 's#.*netflix\.com/([a-z]{2})(-[a-zA-Z]+)?/title.*#\1#p' <<<"$a" | tr '[:lower:]' '[:upper:]')
+    if [[ $ca == 200 && $cb == 200 ]]; then echo "ok|$(L v_nf_full)${reg:+ · $reg}"
+    elif [[ $ca == 200 || $cb == 200 ]]; then echo "part|${reg}"
+    else echo "no|$(L v_nf_none)"; fi
+}
+ul_youtube() {
+    local b cc
+    b=$(ul_curl -L -H 'accept-language: en-US' https://www.youtube.com/premium)
+    [[ -z $b ]] && { echo "unk|"; return; }
+    cc=$(grep -oE '"(countryCode|INNERTUBE_CONTEXT_GL)":"[A-Z]{2}"' <<<"$b" | head -n1 | grep -oE '[A-Z]{2}"$' | tr -d '"')
+    if grep -qiE "not available in your country|isn.t available in your country" <<<"$b"; then echo "no|$cc"; else echo "ok|$cc"; fi
+}
+ul_chatgpt() {
+    local loc r
+    loc=$(ul_curl https://chatgpt.com/cdn-cgi/trace | sed -n 's/^loc=//p')
+    r=$(ul_curl https://api.openai.com/compliance/cookie_requirements -H 'authorization: Bearer null')
+    if grep -qi unsupported_country <<<"$r"; then echo "no|$loc"
+    elif [[ -n $r ]]; then echo "ok|$loc"
+    else echo "unk|$loc"; fi
+}
+ul_claude() {
+    local body code loc
+    body=$(curl -4 -s -m 8 -A "$UA_BROWSER" -w '\n%{http_code}' https://api.anthropic.com/ 2>/dev/null); code=${body##*$'\n'}
+    loc=$(ul_curl https://claude.ai/cdn-cgi/trace | sed -n 's/^loc=//p')
+    case $code in
+        404|405|401) echo "ok|$loc" ;;
+        403) echo "no|$loc" ;;
+        *) echo "unk|$loc" ;;
+    esac
+}
+ul_gemini() {
+    local r last
+    r=$(curl -4 -sL -m 8 -A "$UA_BROWSER" -w '\n%{http_code} %{url_effective}' https://gemini.google.com/app 2>/dev/null); last=${r##*$'\n'}
+    if [[ -z $r || ${last%% *} == 000 ]]; then echo "unk|"
+    elif grep -qiE "isn.t currently supported in your country|not available in your country" <<<"$r" || [[ $last == *"/faq"* ]]; then echo "no|"
+    else echo "ok|"; fi
+}
+ul_bili() {  # ul_bili <query>
+    local c
+    c=$(ul_curl "https://api.bilibili.com/pgc/player/web/playurl?$1&qn=0&type=&otype=json&fourk=1&fnver=0&fnval=16&module=bangumi" | grep -oE '"code":-?[0-9]+' | head -n1 | cut -d: -f2)
+    case $c in 0) echo "ok|" ;; -10403) echo "no|" ;; *) echo "unk|${c}" ;; esac
+}
+ul_bili_cn() { ul_bili 'avid=82846771&ep_id=307247'; }
+ul_bili_tw() { ul_bili 'avid=50762638&cid=100279344&ep_id=268176'; }
+ul_steam() {
+    local cur
+    cur=$(ul_curl -H 'cookie: birthtime=0; mature_content=1' https://store.steampowered.com/app/761830 | grep -oE '"priceCurrency" content="[A-Z]+"' | head -n1 | grep -oE '[A-Z]+"$' | tr -d '"')
+    if [[ -n $cur ]]; then echo "ok|$cur"; else echo "unk|"; fi
+}
+
+UL_CHECKS=(netflix youtube chatgpt claude gemini bili_cn bili_tw steam)
+UL_NAMES=("Netflix" "YouTube Premium" "ChatGPT / OpenAI" "Claude (API)" "Google Gemini" "Bilibili CN mainland" "Bilibili HK/MO/TW" "Steam store")
+
+unlock_scan() {
+    local i
+    for i in "${!UL_CHECKS[@]}"; do "ul_${UL_CHECKS[i]}" >"$WORKDIR/ul.$i" 2>/dev/null & done
+    wait
+}
+
+test_unlock() {
+    sec unlock "$(L n_unlock)"
+    has curl || { warn "$(L w_need_curl)"; return; }
+    spinner_run "$(L sp_unlock)" unlock_scan
+    tbl_head 24,12,26 "$(L th_service)" "$(L th_status)" "$(L th_region)"
+    local i r st detail label
+    for i in "${!UL_CHECKS[@]}"; do
+        r=$(cat "$WORKDIR/ul.$i" 2>/dev/null); st=${r%%|*}; detail=${r#*|}
+        case $st in
+            ok)   label=$(L v_unlocked) ;;
+            no)   label=$(L v_blocked) ;;
+            part) label=$(L v_partial) ;;
+            *)    label=$(L v_unknown2) ;;
+        esac
+        tbl_row "${UL_NAMES[i]}" "$label" "${detail:--}"
+    done
+    note "$(L nt_unlock)"
+}
+
+# =============================================================================
+# Test: China routes  (latency + traceroute AS path to the three carriers)
+# =============================================================================
+ROUTE_TARGETS=(
+    "ct|bj|219.141.136.12" "cu|bj|202.106.195.68" "cm|bj|221.179.155.161"
+    "ct|sh|202.96.209.133" "cu|sh|210.22.97.1"    "cm|sh|211.136.112.200"
+    "ct|gz|58.60.188.222"  "cu|gz|210.21.196.6"   "cm|gz|120.196.165.24"
+)
+
+route_probe() {  # route_probe <idx> <ip>
+    local i=$1 ip=$2 opt=(-n -q 1 -w 1 -m 24)
+    [[ $OS_TYPE == linux ]] && (( $(id -u) == 0 )) && opt+=(-I)   # ICMP probes need root; UDP otherwise
+    has ping && ping -c 4 "$ip" >"$WORKDIR/rt.$i.ping" 2>&1 &
+    traceroute "${opt[@]}" "$ip" >"$WORKDIR/rt.$i.trace" 2>/dev/null
+    wait
+}
+
+route_scan() {
+    local i=0 e ip
+    for e in "${ROUTE_TARGETS[@]}"; do
+        ip=${e##*|}
+        route_probe "$i" "$ip" &
+        i=$((i + 1))
+    done
+    wait
+    # resolve the origin AS of every public hop once (12 lookups in parallel)
+    local n=0 hop
+    cat "$WORKDIR"/rt.*.trace 2>/dev/null | awk '$1 ~ /^[0-9]+$/ && $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ {print $2}' | sort -u >"$WORKDIR/hops.txt"
+    : >"$WORKDIR/asn.map"
+    while read -r hop; do
+        is_public_v4 "$hop" || continue
+        ( printf '%s %s\n' "$hop" "$(asn_of "$hop")" >>"$WORKDIR/asn.map" ) &
+        (( ++n % 12 == 0 )) && wait
+    done <"$WORKDIR/hops.txt"
+    wait
+}
+
+route_class() {  # route_class "<AS path>" -> line type, judged by the first China-side AS
+    local first="" a
+    for a in $1; do
+        case $a in 4134|4809|4837|9929|10099|9808|58453|58807|23764) first=$a; break ;; esac
+    done
+    case $first in
+        4809)  echo "CN2 GIA" ;;
+        4134)  [[ " $1 " == *" 4809 "* ]] && echo "CN2 GT" || echo "163 (AS4134)" ;;
+        9929)  echo "CU 9929" ;;
+        10099) echo "CUG (AS10099)" ;;
+        4837)  echo "CU 4837" ;;
+        58807) echo "CMIN2" ;;
+        58453) echo "CMI (AS58453)" ;;
+        9808)  echo "CMNET (AS9808)" ;;
+        23764) echo "CTG (AS23764)" ;;
+        *)     echo "-" ;;
+    esac
+}
+
+test_route() {
+    sec route "$(L n_route)"
+    has traceroute || { warn "$(L w_no_traceroute)"; kv "$(L k_result)" "$(L v_skipped)"; return; }
+    spinner_run "$(L sp_route)" route_scan
+    tbl_head 26,10,7,14,36 "$(L th_target)" "$(L th_lat)" "$(L th_loss)" "$(L th_routecls)" "$(L th_aspath)"
+    local i=0 e car city ip lat loss path hops cls label shown
+    for e in "${ROUTE_TARGETS[@]}"; do
+        IFS='|' read -r car city ip <<<"$e"
+        label="$(L "c_$car") $(L "city_$city")"
+        lat=$(awk '/min\/avg\/max/{sub(/.*= */,""); split($0,a,"/"); print a[2]}' "$WORKDIR/rt.$i.ping" 2>/dev/null)
+        loss=$(sed -n 's/.* \([0-9.]*\)% packet loss.*/\1/p' "$WORKDIR/rt.$i.ping" 2>/dev/null | head -n1)
+        hops=$(awk '$1 ~ /^[0-9]+$/ && $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ {print $2}' "$WORKDIR/rt.$i.trace" 2>/dev/null)
+        path=$(awk 'NR==FNR { if ($2 != "") m[$1] = $2; next } ($1 in m) && m[$1] != last { printf "%s ", m[$1]; last = m[$1] }' "$WORKDIR/asn.map" - <<<"$hops")
+        path=${path% }
+        cls=$(route_class "$path")
+        shown=$(sed 's/\([0-9][0-9]*\)/AS\1/g; s/ / › /g' <<<"$path")
+        (( ${#shown} > 36 )) && shown="${shown:0:35}…"
+        if [[ -n $lat ]]; then lat="$(awk -v v="$lat" 'BEGIN{printf "%.1f ms", v}')"; else lat=$(L v_timeout); fi
+        tbl_row "$label" "$lat" "${loss:--}${loss:+%}" "$cls" "${shown:--}"
+        i=$((i + 1))
+    done
+    note "$(L nt_route)"
+}
+
+# =============================================================================
+# Test: multi-region download  (bench.sh style, single connection)
+# =============================================================================
+MULTI_TARGETS=(
+    "@loc_tokyo|https://hnd-jp-ping.vultr.com/vultr.com.100MB.bin"
+    "Singapore (Hetzner)|https://sin-speed.hetzner.com/100MB.bin"
+    "Sydney (Vultr)|https://syd-au-ping.vultr.com/vultr.com.100MB.bin"
+    "@loc_fra|https://fra-de-ping.vultr.com/vultr.com.100MB.bin"
+    "@loc_lon|https://lon-gb-ping.vultr.com/vultr.com.100MB.bin"
+    "Falkenstein (Hetzner)|https://fsn1-speed.hetzner.com/100MB.bin"
+    "Roubaix (OVH)|https://proof.ovh.net/files/100Mb.dat"
+    "@loc_nwk|https://nj-us-ping.vultr.com/vultr.com.100MB.bin"
+    "Ashburn (Hetzner)|https://ash-speed.hetzner.com/100MB.bin"
+    "@loc_fre|https://sjo-ca-us-ping.vultr.com/vultr.com.100MB.bin"
+    "Hillsboro (Hetzner)|https://hil-speed.hetzner.com/100MB.bin"
+    "Sao Paulo (Vultr)|https://sao-br-ping.vultr.com/vultr.com.100MB.bin"
+)
+dl_probe() {  # dl_probe <url> -> "<bytes/s> <http code>" (first 30 MB, at most 8 s)
+    curl -s -L -o /dev/null --connect-timeout 4 -m 8 -r 0-29999999 -w '%{speed_download} %{http_code}' "$1" 2>/dev/null
+}
+test_multi() {
+    sec multi "$(L n_multi)"
+    has curl || { warn "$(L w_need_curl)"; return; }
+    tbl_head 28,16 "$(L th_loc)" "$(L th_dl)"
+    local e name url r spd code
+    for e in "${MULTI_TARGETS[@]}"; do
+        name=${e%%|*}; url=${e#*|}
+        [[ $name == @* ]] && name=$(L "${name#@}")
+        r=$(spinner_run "$(L sp_multi "$name")" dl_probe "$url"); spd=${r% *}; code=${r##* }
+        if [[ $code == 200 || $code == 206 ]] && awk -v s="${spd:-0}" 'BEGIN{exit !(s > 1000)}'; then
+            tbl_row "$name" "$(human_speed "$spd")"
+        else
+            tbl_row "$name" "$(L v_failed)"
+        fi
+    done
+    note "$(L nt_multi)"
+}
+
+# =============================================================================
+# Test: iperf3 against public servers  (YABS style)
+# =============================================================================
+IPERF_TARGETS=(
+    "London (Clouvider)|lon.speedtest.clouvider.net|5200|5209"
+    "Amsterdam (Eranium)|iperf-ams-nl.eranium.net|5201|5210"
+    "Frankfurt (Leaseweb)|speedtest.fra1.de.leaseweb.net|5201|5210"
+    "New York (Clouvider)|nyc.speedtest.clouvider.net|5200|5209"
+    "Los Angeles (Clouvider)|la.speedtest.clouvider.net|5200|5209"
+    "Fremont (HE)|iperf.he.net|5201|5201"
+    "Singapore (Leaseweb)|speedtest.sin1.sg.leaseweb.net|5201|5210"
+    "Tokyo (Leaseweb)|speedtest.tyo11.jp.leaseweb.net|5201|5210"
+    "Hong Kong (Leaseweb)|speedtest.hkg12.hk.leaseweb.net|5201|5210"
+)
+iperf_mbps() {  # iperf_mbps <host> <port> [-R] -> receiver-side Mbps, empty on failure
+    local out
+    out=$(run_to 25 iperf3 -c "$1" -p "$2" -P 4 -t 5 -f m ${3:-} 2>/dev/null)
+    awk '/receiver/ {
+            for (i = 1; i <= NF; i++) if ($i ~ /bits\/sec/) { v = $(i - 1); u = $i }
+            val = (u ~ /^G/) ? v * 1000 : (u ~ /^K/) ? v / 1000 : v
+            if ($0 ~ /\[SUM\]/) sum = val; else last = val
+        }
+        END { r = (sum != "") ? sum : last; if (r != "" && r + 0 > 0) printf "%.0f", r }' <<<"$out"
+}
+iperf_pair() {  # iperf_pair <host> <lo> <hi> -> "up down" Mbps ("" for failed side)
+    local host=$1 lo=$2 hi=$3 try p up="" down=""
+    for try in 1 2 3; do
+        p=$(( lo + RANDOM % (hi - lo + 1) ))
+        up=$(iperf_mbps "$host" "$p")
+        [[ -n $up ]] && break
+    done
+    if [[ -n $up ]]; then
+        for try in 1 2; do
+            p=$(( lo + RANDOM % (hi - lo + 1) ))
+            down=$(iperf_mbps "$host" "$p" -R)
+            [[ -n $down ]] && break
+        done
+    fi
+    printf '%s %s' "${up:--}" "${down:--}"
+}
+test_iperf() {
+    sec iperf "$(L n_iperf)"
+    has iperf3 || { warn "$(L w_no_iperf)"; kv "$(L k_result)" "$(L v_skipped)"; return; }
+    tbl_head 28,16,16 "$(L th_loc)" "$(L th_up)" "$(L th_dl)"
+    local e name host lo hi r up down
+    for e in "${IPERF_TARGETS[@]}"; do
+        IFS='|' read -r name host lo hi <<<"$e"
+        r=$(spinner_run "$(L sp_iperf "$name")" iperf_pair "$host" "$lo" "$hi"); up=${r% *}; down=${r#* }
+        [[ $up =~ ^[0-9]+$ ]] && up="$up Mbps" || up=$(L v_failed)
+        [[ $down =~ ^[0-9]+$ ]] && down="$down Mbps" || down="-"
+        tbl_row "$name" "$up" "$down"
+    done
+    note "$(L nt_iperf)"
+}
+
+# =============================================================================
+# JSON export  (-j FILE)
+# =============================================================================
+export_json() {
+    awk -F'\t' -v host="$(host_name)" -v ts="$(date '+%Y-%m-%dT%H:%M:%S%z')" -v ver="$VERSION" -v prog="$PROG" '
+    function esc(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return s }
+    function endtable() { if (intable) { tables = tables (nt++ ? ", " : "") "{\"columns\": [" cols "], \"rows\": [" rows "]}"; intable = 0 } }
+    function endsec() {
+        if (!insec) return
+        endtable()
+        printf "%s\n    {\"id\": \"%s\", \"title\": \"%s\", \"items\": [%s], \"tables\": [%s], \"notes\": [%s]}", (ns++ ? "," : ""), id, title, items, tables, notes
+        insec = 0
+    }
+    BEGIN { printf "{\n  \"program\": \"%s\",\n  \"version\": \"%s\",\n  \"host\": \"%s\",\n  \"generated\": \"%s\",\n  \"sections\": [", esc(prog), esc(ver), esc(host), esc(ts) }
+    $1 == "S" { endsec(); id = esc($2); title = esc($3); items = ""; tables = ""; notes = ""; ni = 0; nt = 0; nn = 0; intable = 0; insec = 1; next }
+    $1 == "K" { items = items (ni++ ? ", " : "") "{\"key\": \"" esc($3) "\", \"value\": \"" esc($4) "\"}"; next }
+    $1 == "H" { endtable(); intable = 1; cols = ""; rows = ""; nr = 0
+                for (i = 3; i <= NF; i++) { h[i - 2] = esc($i); cols = cols (i > 3 ? ", " : "") "\"" h[i - 2] "\"" } next }
+    $1 == "R" { r = ""; for (i = 3; i <= NF; i++) r = r (i > 3 ? ", " : "") "\"" h[i - 2] "\": \"" esc($i) "\""
+                rows = rows (nr++ ? ", " : "") "{" r "}"; next }
+    $1 == "N" { notes = notes (nn++ ? ", " : "") "\"" esc($3) "\""; next }
+    END { endsec(); printf "\n  ]\n}\n" }' "$RESULT_FILE" >"$1"
+}
+
+# =============================================================================
 # HTML report
 # =============================================================================
 html_esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
@@ -1471,7 +1998,8 @@ td,th{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid
 tr:last-child td{border-bottom:0}
 table.kv td:first-child{color:var(--mut);white-space:nowrap;width:38%}
 table.grid th{color:var(--mut);font-weight:600;white-space:nowrap}
-table.grid td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.grid td{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.grid td:last-child{white-space:normal;overflow-wrap:anywhere}
 .note{color:var(--mut);font-size:12px;margin:8px 0 0}
 .ok{color:var(--ok)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:30px}
@@ -1585,6 +2113,9 @@ run_tests() {
     if [[ -n $HTML_OUT ]]; then
         export_html "$HTML_OUT" && printf '  %s%s%s\n' "$C_GRN" "$(L r_html "$(abs_path "$HTML_OUT")")" "$C_RST"
     fi
+    if [[ -n $JSON_OUT ]]; then
+        export_json "$JSON_OUT" && printf '  %s%s%s\n' "$C_GRN" "$(L r_json "$(abs_path "$JSON_OUT")")" "$C_RST"
+    fi
     if [[ $INTERACTIVE -eq 1 && $PAGER -eq 1 ]]; then
         printf '\n  %s%s%s ' "$C_DIM" "$(L r_view)" "$C_RST"
         k=$(tty_read); [[ $k != q && $k != Q ]] && pager
@@ -1596,7 +2127,7 @@ run_tests() {
 # -----------------------------------------------------------------------------
 menu_header() {
     cls; banner; echo
-    local tabs=(tab_main tab_custom tab_third tab_settings) i
+    local tabs=(tab_main tab_custom tab_settings) i
     printf ' '
     for ((i = 0; i < ${#tabs[@]}; i++)); do
         if [[ $i -eq $1 ]]; then printf '%s%s %s %s ' "$C_REV" "$C_B" "$(L "${tabs[i]}")" "$C_RST"
@@ -1618,8 +2149,7 @@ page_main() {
         menu_item 1 "$(L m_quick)"      "$(L mm_quick)"
         menu_item 2 "$(L m_full)"       "$(L mm_full)"
         menu_item 3 "$(L tab_custom)"   "$(L mm_custom)"
-        menu_item 4 "$(L tab_third)"    "$(L mm_third)"
-        menu_item 5 "$(L tab_settings)" "$(L mm_settings)"
+        menu_item 4 "$(L tab_settings)" "$(L mm_settings)"
         [[ -s $RESULT_FILE ]] && menu_item v "$(L mm_view)" ""
         menu_item q "$(L mm_quit)" ""
         echo; status_line; echo
@@ -1629,8 +2159,7 @@ page_main() {
             1) MODE_KEY=m_quick; run_tests "${QUICK_SET[@]}" ;;
             2) MODE_KEY=m_full;  run_tests "${FULL_SET[@]}" ;;
             3|$'\t') page_custom ;;
-            4) page_third ;;
-            5) page_settings ;;
+            4) page_settings ;;
             v|V) [[ -s $RESULT_FILE ]] && pager ;;
             $'\033') tty_read >/dev/null; [[ $(tty_read) == C ]] && page_custom ;;
             q|Q) cls; exit 0 ;;
@@ -1639,7 +2168,7 @@ page_main() {
 }
 
 page_custom() {
-    local i id k mark tag sel
+    local i id k mark tag sel n
     while true; do
         menu_header 1; echo
         for ((i = 0; i < ${#TEST_IDS[@]}; i++)); do
@@ -1648,48 +2177,24 @@ page_custom() {
             if [[ $id == gb || $id == ookla ]]; then tag=$(L tag_opt)
             elif [[ " ${QUICK_SET[*]} " == *" $id "* ]]; then tag=$(L tag_quick)
             else tag=$(L tag_full); fi
-            printf '  %s%d%s) %s %s %s%s · %s%s\n' "$C_B" $((i+1)) "$C_RST" "$mark" "$(pad "$(L "n_$id")" 16)" "$C_DIM" "$tag" "$(L "d_$id")" "$C_RST"
+            printf '  %s%2d%s) %s %s %s%s · %s%s\n' "$C_B" $((i+1)) "$C_RST" "$mark" "$(pad "$(L "n_$id")" 22)" "$C_DIM" "$tag" "$(L "d_$id")" "$C_RST"
         done
         printf '\n  %s%s%s\n\n' "$C_B" "$(L cu_help)" "$C_RST"
         status_line
-        k=$(tty_read)
+        printf '  > '
+        k=$(tty_line)
         case $k in
-            [1-9]) id=${TEST_IDS[k-1]}
-                   if [[ $PICKED == *" $id "* ]]; then PICKED=${PICKED/ $id / }; else PICKED+="$id "; fi ;;
             a|A) PICKED=" ${FULL_SET[*]} " ;;
             c|C) PICKED=" " ;;
             r|R|'')
                 sel=(); for id in "${TEST_IDS[@]}"; do [[ $PICKED == *" $id "* ]] && sel+=("$id"); done
                 if (( ${#sel[@]} )); then MODE_KEY=m_custom; run_tests "${sel[@]}"; fi ;;
-            b|B|q|Q|$'\t') return ;;
-        esac
-    done
-}
-
-THIRD=(
-    "YABS (fio + iperf3 + Geekbench)|curl -sL https://yabs.sh | bash"
-    "bench.sh (teddysun)|wget -qO- bench.sh | bash"
-    "ECS / 融合怪 (spiritLHLS)|bash <(wget -qO- --no-check-certificate https://gitlab.com/spiritysdx/za/-/raw/main/ecs.sh)"
-    "NodeQuality (YABS + IP + network quality)|bash <(curl -sL https://run.NodeQuality.com)"
-)
-page_third() {
-    local i k e
-    while true; do
-        menu_header 2
-        printf '\n  %s%s%s\n\n' "$C_YLW" "$(L tp_warn)" "$C_RST"
-        for ((i = 0; i < ${#THIRD[@]}; i++)); do
-            printf '  %s%d%s) %s\n     %s%s%s\n' "$C_B" $((i+1)) "$C_RST" "${THIRD[i]%%|*}" "$C_DIM" "${THIRD[i]#*|}" "$C_RST"
-        done
-        printf '\n  %s%s%s' "$C_B" "$(L back)" "$C_RST"
-        k=$(tty_read)
-        case $k in
-            [1-9]) e=${THIRD[k-1]}; [[ -z $e ]] && continue
-                   printf '\n\n  %s' "$(L tp_confirm "${e%%|*}")"
-                   if [[ $(tty_read) == [yY] ]]; then
-                       echo; "$BASH" -c "${e#*|}"
-                       printf '\n  %s%s%s' "$C_DIM" "$(L anykey)" "$C_RST"; tty_read >/dev/null
-                   fi ;;
-            *) return ;;
+            b|B|q|Q) return ;;
+            *) for n in ${k//,/ }; do
+                   [[ $n =~ ^[0-9]+$ ]] && (( n >= 1 && n <= ${#TEST_IDS[@]} )) || continue
+                   id=${TEST_IDS[n-1]}
+                   if [[ $PICKED == *" $id "* ]]; then PICKED=${PICKED/ $id / }; else PICKED+="$id "; fi
+               done ;;
         esac
     done
 }
@@ -1697,7 +2202,7 @@ page_third() {
 page_settings() {
     local k v i
     while true; do
-        menu_header 3; echo
+        menu_header 2; echo
         printf '  %s1%s) %s : %s\n' "$C_B" "$C_RST" "$(pad "$(L se_html)" 20)"  "${HTML_OUT:-$(L off)}"
         printf '  %s2%s) %s : %s\n' "$C_B" "$C_RST" "$(pad "$(L se_mask)" 20)"  "$(onoff "$MASK_IP")"
         printf '  %s3%s) %s : %s\n' "$C_B" "$C_RST" "$(pad "$(L se_iodir)" 20)" "${IO_DIR:-$PWD}"
@@ -1728,7 +2233,7 @@ page_settings() {
 usage() {
     printf '%s v%s - %s\n\n%s\n' "$PROG" "$VERSION" "$(L tagline)" "$(L u_usage)"
     local k
-    for k in u_none u_q u_f u_t u_o u_m u_d u_L u_i u_k u_nd u_y u_n u_l u_h; do
+    for k in u_none u_q u_f u_t u_o u_j u_m u_d u_L u_i u_k u_nd u_y u_n u_l u_h; do
         if [[ $k == u_q ]]; then printf '  %s\n' "$(L u_q "${QUICK_SET[*]}")"
         elif [[ $k == u_f ]]; then printf '  %s\n' "$(L u_f "${FULL_SET[*]}")"
         else printf '  %s\n' "$(L "$k")"; fi
@@ -1749,6 +2254,7 @@ main() {
             -f|--full)  sel=("${FULL_SET[@]}");  MODE_KEY=m_full;  cli=1 ;;
             -t|--tests) IFS=',' read -r -a sel <<<"${2:-}"; MODE_KEY=m_custom; cli=1; shift ;;
             -o|--html)  HTML_OUT="${2:-}"; shift ;;
+            -j|--json)  JSON_OUT="${2:-}"; shift ;;
             -m|--mask)  MASK_IP=1 ;;
             -d|--dir)   IO_DIR="${2:-}"; shift ;;
             -L|--lang)  shift ;;

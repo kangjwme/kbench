@@ -38,12 +38,17 @@ It also detects WSL, Termux and BusyBox userlands, and finds a high-resolution c
 |---|---|---|
 | `sys` | quick | CPU model/cores/cache, AES-NI, VM-x, memory, swap, OS, virtualization, package manager, uptime, load |
 | `net` | quick | Public IPv4/IPv6, ASN/location, TCP congestion control, DNS, default route, interfaces |
+| `ipq` | full | IP quality (NodeQuality / IPQuality style): datacenter / mobile / proxy flags (ip-api), reverse DNS, BGP prefix and AS (RIPEstat), Google CAPTCHA check, 8 DNSBL blacklists, outbound mail ports 25/465/587 to Gmail, Outlook, Yahoo, QQ and 163 |
+| `unlock` | full | Streaming and AI unlock: Netflix (full library vs originals), YouTube Premium, ChatGPT, Claude API, Gemini, Bilibili (mainland and HK/MO/TW), Steam region. Heuristic probes of public endpoints |
 | `disk` | quick | Filesystem usage, local disk total, inodes, physical disks (SSD/HDD) with total bytes written/read and power-on hours (via `smartctl`, NVMe and SATA; needs root, not available on VMs) |
 | `speed` | quick | Cloudflare multi-thread download/upload, TCP latency, jitter |
 | `cpu` | full | `sysbench` if installed, otherwise a built-in prime test; OpenSSL AES-256-GCM / SHA-256 |
 | `mem` | full | `sysbench memory`, tmpfs write/read (Linux), kernel memory copy |
 | `io` | full | `fio` 4K/64K/512K/1M random R/W with IOPS, otherwise `dd` sequential ×3 |
+| `multi` | full | bench.sh style single-connection download from 12 Vultr, Hetzner and OVH locations |
+| `iperf` | full | YABS style iperf3 upload/download (`-P 4`, 5 s each way) against public servers in Europe, the US and Asia; needs `iperf3` |
 | `latency` | full | TCP connect latency to Cloudflare, Google, HiNet and Vultr regions |
+| `route` | full | ECS style China routes: ping loss/latency and traceroute to China Telecom, Unicom and Mobile in Beijing, Shanghai and Guangzhou, with the AS path (Team Cymru DNS) and line type detection (CN2 GIA/GT, 9929, 4837, CUG, CMIN2, CMI); needs `traceroute` |
 | `ookla` | optional | Speedtest by Ookla: uses the installed `speedtest` / `speedtest-cli`, otherwise downloads the official CLI to a temp dir (nearest server, latency, jitter, download/upload, result URL) |
 | `gb` | optional | Geekbench 6 (Linux only) |
 
@@ -54,10 +59,11 @@ It also detects WSL, Termux and BusyBox userlands, and finds a high-resolution c
 -f, --full          full benchmark
 -t, --tests LIST    comma-separated test IDs, e.g. -t cpu,mem,io
 -o, --html FILE     also write an HTML report
+-j, --json FILE     also write the results as JSON
 -m, --mask          mask public IPs (safe for sharing)
 -d, --dir DIR       directory for the disk I/O test
 -L, --lang LANG     en | zh-tw | zh-cn   (or KBENCH_LANG)
--i, --install-deps  permanently install curl / sysbench / fio / smartmontools
+-i, --install-deps  permanently install curl / sysbench / fio / smartmontools / iperf3 / traceroute
 -k, --keep-deps     keep tools KBench installed itself (default: removed on exit)
     --no-deps       never install missing tools automatically
 -y, --yes           answer yes to install prompts (or KBENCH_YES=1)
@@ -85,7 +91,7 @@ All UI text is in the `CATALOG` block at the top of `src/main.bash`, one line pe
 
 ## Notes
 
-- Missing `curl` / `sysbench` / `fio` / `smartmontools` are offered for **temporary** installation before a run (default answer: yes, `-y` skips the prompt). They are installed with the native package manager (apt, dnf/yum, apk, pacman, zypper, xbps, opkg, emerge, brew, port, pkg, pkg_add, pkgin) and removed again when KBench exits; use `-k` to keep them, `-i` to install permanently, `--no-deps` to disable. Dependencies pulled in by the package manager are left in place. `smartmontools` is only requested when a non-virtual disk is present.
+- Missing `curl` / `sysbench` / `fio` / `smartmontools` / `iperf3` / `traceroute` are offered for **temporary** installation before a run (default answer: yes, `-y` skips the prompt). They are installed with the native package manager (apt, dnf/yum, apk, pacman, zypper, xbps, opkg, emerge, brew, port, pkg, pkg_add, pkgin) and removed again when KBench exits; use `-k` to keep them, `-i` to install permanently, `--no-deps` to disable. Dependencies pulled in by the package manager are left in place. `smartmontools` is only requested when a non-virtual disk is present.
 - HTTP speed tests measure the path to Cloudflare's nearest PoP. The script warns when an HTTP(S) proxy is set.
 - On macOS and the BSDs, the dd read test may include the page cache. The report says so when it applies.
 - The disk I/O test writes temporary files (~512 MB) to the I/O directory and deletes them afterwards.
