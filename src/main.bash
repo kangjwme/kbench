@@ -182,12 +182,12 @@ th_lat|Latency|延遲|延迟
 v_timeout|Timeout|逾時|超时
 sp_latency|Measuring latency...|延遲測試中...|延迟测试中...
 loc_taipei|Taipei (HiNet)|台北 (HiNet)|台北 (HiNet)
-loc_tokyo|Tokyo (Linode)|東京 (Linode)|东京 (Linode)
-loc_sg|Singapore (Linode)|新加坡 (Linode)|新加坡 (Linode)
-loc_fra|Frankfurt (Linode)|法蘭克福 (Linode)|法兰克福 (Linode)
-loc_lon|London (Linode)|倫敦 (Linode)|伦敦 (Linode)
-loc_fre|US West, Fremont (Linode)|美西 Fremont (Linode)|美西 Fremont (Linode)
-loc_nwk|US East, Newark (Linode)|美東 Newark (Linode)|美东 Newark (Linode)
+loc_tokyo|Tokyo (Vultr)|東京 (Vultr)|东京 (Vultr)
+loc_sg|Singapore (Vultr)|新加坡 (Vultr)|新加坡 (Vultr)
+loc_fra|Frankfurt (Vultr)|法蘭克福 (Vultr)|法兰克福 (Vultr)
+loc_lon|London (Vultr)|倫敦 (Vultr)|伦敦 (Vultr)
+loc_fre|US West, San Jose (Vultr)|美西 San Jose (Vultr)|美西 San Jose (Vultr)
+loc_nwk|US East, New Jersey (Vultr)|美東 New Jersey (Vultr)|美东 New Jersey (Vultr)
 # ---- geekbench
 v_arch_unsup|Unsupported architecture %s|不支援的架構 %s|不支持的架构 %s
 w_gb_mem|Less than 1GB RAM; Geekbench may fail or be OOM-killed|記憶體低於 1GB，Geekbench 可能失敗或被 OOM|内存低于 1GB，Geekbench 可能失败或被 OOM
@@ -277,15 +277,26 @@ nt_io_cache|Read speed may include the OS page cache on this platform|此平台�
 v_gb_linux|The Geekbench CLI test is only supported on Linux|Geekbench CLI 測試僅支援 Linux|Geekbench CLI 测试仅支持 Linux
 e_os|Unsupported OS: %s (supported: Linux, macOS, FreeBSD, OpenBSD, NetBSD)|不支援的作業系統: %s (支援 Linux、macOS、FreeBSD、OpenBSD、NetBSD)|不支持的操作系统: %s (支持 Linux、macOS、FreeBSD、OpenBSD、NetBSD)
 se_deps|Install bench tools|安裝測試工具|安装测试工具
-se_deps_v|curl / sysbench / fio via %s|透過 %s 安裝 curl / sysbench / fio|通过 %s 安装 curl / sysbench / fio
+se_deps_v|curl / sysbench / fio / smartmontools via %s|透過 %s 安裝 curl / sysbench / fio / smartmontools|通过 %s 安装 curl / sysbench / fio / smartmontools
 dp_none|All optional tools are already installed|所有選用工具都已安裝|所有可选工具都已安装
 dp_nopm|No supported package manager found. Please install manually: %s|找不到支援的套件管理器，請手動安裝: %s|找不到支持的包管理器，请手动安装: %s
 dp_noroot|Root privileges are required (run as root, or install sudo / doas)|需要 root 權限 (請以 root 執行，或安裝 sudo / doas)|需要 root 权限 (请以 root 运行，或安装 sudo / doas)
 dp_confirm|Missing tools: %s. Install them with %s? [y/N] |缺少工具: %s，要用 %s 安裝嗎? [y/N] |缺少工具: %s，要用 %s 安装吗? [y/N] 
 dp_installing|Installing %s...|安裝 %s 中...|安装 %s 中...
+dp_auto|Missing tools: %s. Install temporarily with %s (removed when KBench exits)? [Y/n] |缺少工具: %s，要用 %s 暫時安裝嗎 (KBench 結束時自動移除)? [Y/n] |缺少工具: %s，要用 %s 临时安装吗 (KBench 退出时自动移除)? [Y/n] 
+dp_hint|Missing tools: %s (run with -y to install them automatically, or -i to keep them)|缺少工具: %s (加 -y 可自動安裝，加 -i 則永久安裝)|缺少工具: %s (加 -y 可自动安装，加 -i 则永久安装)
+dp_removing|Removing temporary tools: %s|移除暫時安裝的工具: %s|移除临时安装的工具: %s
+dp_rm_fail|Could not remove automatically (no privileges). Remove manually: %s|無法自動移除 (沒有權限)，請手動移除: %s|无法自动移除 (没有权限)，请手动移除: %s
+th_smart_w|Written|總寫入|总写入
+th_smart_r|Read|總讀取|总读取
+th_poh|Power-on|通電時數|通电时长
+nt_smart_hint|Install smartmontools (-i, or answer Y when asked) to show total bytes written/read and power-on hours|安裝 smartmontools 後可顯示總讀寫量與使用時長 (加 -i，或在詢問時回答 Y)|安装 smartmontools 后可显示总读写量与使用时长 (加 -i，或在询问时回答 Y)
+nt_smart_none|SMART data unavailable (virtual disk, RAID controller, USB bridge or missing root permission)|無法讀取 SMART (虛擬磁碟、RAID 卡、USB 外接盒或沒有 root 權限)|无法读取 SMART (虚拟磁盘、RAID 卡、USB 外接盒或没有 root 权限)
 dp_ok|✔ Installed %s|✔ 已安裝 %s|✔ 已安装 %s
 dp_fail|✘ Could not install %s (not in the default repositories?)|✘ 無法安裝 %s (預設套件庫可能沒有)|✘ 无法安装 %s (默认软件源可能没有)
-u_i|-i, --install-deps  install curl / sysbench / fio with the system package manager|-i, --install-deps  用系統套件管理器安裝 curl / sysbench / fio|-i, --install-deps  用系统包管理器安装 curl / sysbench / fio
+u_i|-i, --install-deps  permanently install curl / sysbench / fio / smartmontools|-i, --install-deps  永久安裝 curl / sysbench / fio / smartmontools|-i, --install-deps  永久安装 curl / sysbench / fio / smartmontools
+u_k|-k, --keep-deps     keep tools that KBench installed itself (default: remove on exit)|-k, --keep-deps     保留 KBench 自動安裝的工具 (預設結束時移除)|-k, --keep-deps     保留 KBench 自动安装的工具 (默认退出时移除)
+u_nd|    --no-deps       never install missing tools automatically|    --no-deps       不要自動安裝缺少的工具|    --no-deps       不要自动安装缺少的工具
 u_y|-y, --yes           answer yes to install prompts|-y, --yes           安裝提示一律回答 yes|-y, --yes           安装提示一律回答 yes
 none|none|無|无
 CATALOG
@@ -326,6 +337,10 @@ MASK_IP=0
 INTERACTIVE=1
 PAGER=1
 ASSUME_YES=0
+KEEP_DEPS=0
+NO_DEPS=0
+DEPS_PRIV=""
+DEPS_NEW=()
 MODE_KEY="m_custom"
 SPEED_TIME=8
 SPEED_THREADS=4
@@ -337,6 +352,7 @@ WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/kbench.XXXXXX" 2>/dev/null)" || { WORKDIR=
 RESULT_FILE="$WORKDIR/results.tsv"
 : >"$RESULT_FILE"
 cleanup() {
+    deps_cleanup
     rm -rf "$WORKDIR"
     # the launcher extracts this program to a temp file: leave no trace
     [[ -n ${KBENCH_SELF:-} && -f $KBENCH_SELF && $KBENCH_SELF == */kbench.* ]] && rm -f "$KBENCH_SELF"
@@ -517,7 +533,7 @@ detect_platform() {
 pkg_label() { local p=${PKG_MGR:-}; p=${p/apt-get/apt}; p=${p/xbps-install/xbps}; printf '%s' "${p:-$(L none)}"; }
 tools_line() {
     local t out=""
-    for t in curl sysbench fio; do
+    for t in curl sysbench fio smartctl; do
         if has "$t"; then out+="$t ${C_GRN}✔${C_RST}${C_DIM} "; else out+="$t ${C_RED}✘${C_RST}${C_DIM} "; fi
     done
     printf '%s' "$out"
@@ -527,7 +543,7 @@ platform_label() { printf '%s (%s%s) · %s' "$OS_NAME" "$OS_TYPE" "${OS_ENV:+, $
 # -----------------------------------------------------------------------------
 # Optional tool installation through the native package manager
 # -----------------------------------------------------------------------------
-missing_tools() { local t out=""; for t in curl sysbench fio; do has "$t" || out+="$t "; done; printf '%s' "${out% }"; }
+missing_tools() { local t out=""; for t in curl sysbench fio smartctl; do has "$t" || out+="$t "; done; printf '%s' "${out% }"; }
 
 pkg_install() {  # pkg_install <priv-cmd|""> <package>
     local priv=$1 p=$2
@@ -549,8 +565,63 @@ pkg_install() {  # pkg_install <priv-cmd|""> <package>
     esac >/dev/null 2>&1
 }
 
+pkg_remove() {  # pkg_remove <priv-cmd|""> <package>
+    case $PKG_MGR in
+        apt-get) $1 env DEBIAN_FRONTEND=noninteractive apt-get remove -y -qq "$2" ;;
+        dnf|yum) $1 "$PKG_MGR" remove -y -q "$2" ;;
+        apk)     $1 apk del -q "$2" ;;
+        pacman)  $1 pacman -R --noconfirm "$2" ;;
+        zypper)  $1 zypper -n -q remove "$2" ;;
+        xbps-install) $1 xbps-remove -y "$2" ;;
+        opkg)    $1 opkg remove "$2" ;;
+        emerge)  $1 emerge --quiet --unmerge "$2" ;;
+        brew)    brew uninstall "$2" ;;
+        port)    $1 port -N uninstall "$2" ;;
+        pkg)     $1 pkg delete -y "$2" ;;
+        pkg_add) $1 pkg_delete "$2" ;;
+        pkgin)   $1 pkgin -y remove "$2" ;;
+        *) return 1 ;;
+    esac >/dev/null 2>&1
+}
+
+tool_pkg() { case $1 in smartctl) printf 'smartmontools' ;; *) printf '%s' "$1" ;; esac; }
+
+# privileges: Homebrew and Termux must NOT run as root
+deps_priv() {
+    DEPS_PRIV=""
+    if [[ $PKG_MGR != brew && $OS_FAMILY != termux && $(id -u) -ne 0 ]]; then
+        if has sudo; then DEPS_PRIV=sudo; sudo -v || return 1
+        elif has doas; then DEPS_PRIV=doas
+        else warn "$(L dp_noroot)"; return 1; fi
+    fi
+    return 0
+}
+
+# deps_install <ephemeral 0|1> tool...   (ephemeral tools are removed again on exit)
+deps_install() {
+    local eph=$1 t; shift
+    deps_priv || return 1
+    case $PKG_MGR in
+        apt-get) $DEPS_PRIV apt-get update -qq >/dev/null 2>&1 ;;
+        dnf|yum) [[ $OS_FAMILY == rhel && $(osr ID) != fedora ]] && $DEPS_PRIV "$PKG_MGR" install -y -q epel-release >/dev/null 2>&1 ;;
+        pacman)  $DEPS_PRIV pacman -Sy --noconfirm >/dev/null 2>&1 ;;
+        opkg)    $DEPS_PRIV opkg update >/dev/null 2>&1 ;;
+    esac
+    for t in "$@"; do
+        if spinner_run "$(L dp_installing "$t")" pkg_install "$DEPS_PRIV" "$(tool_pkg "$t")" && { hash -r; has "$t"; }; then
+            printf '  %s%s%s\n' "$C_GRN" "$(L dp_ok "$t")" "$C_RST"
+            (( eph )) && DEPS_NEW+=("$t")
+        else
+            printf '  %s%s%s\n' "$C_YLW" "$(L dp_fail "$t")" "$C_RST"
+        fi
+    done
+    hash -r
+    return 0
+}
+
+# explicit install (-i / menu): permanent
 install_deps() {  # install_deps [yes]
-    local miss priv="" t
+    local miss
     miss=$(missing_tools)
     if [[ -z $miss ]]; then info "$(L dp_none)"; return 0; fi
     if [[ -z $PKG_MGR ]]; then warn "$(L dp_nopm "$miss")"; return 1; fi
@@ -559,26 +630,58 @@ install_deps() {  # install_deps [yes]
         [[ $(tty_read) == [yY] ]] || { echo; return 1; }
         echo
     fi
-    # privileges: Homebrew and Termux must NOT run as root
-    if [[ $PKG_MGR != brew && $OS_FAMILY != termux && $(id -u) -ne 0 ]]; then
-        if has sudo; then priv=sudo; sudo -v || return 1
-        elif has doas; then priv=doas
-        else warn "$(L dp_noroot)"; return 1; fi
-    fi
-    case $PKG_MGR in
-        apt-get) $priv apt-get update -qq >/dev/null 2>&1 ;;
-        dnf|yum) [[ $OS_FAMILY == rhel && $(osr ID) != fedora ]] && $priv "$PKG_MGR" install -y -q epel-release >/dev/null 2>&1 ;;
-        pacman)  $priv pacman -Sy --noconfirm >/dev/null 2>&1 ;;
-        opkg)    $priv opkg update >/dev/null 2>&1 ;;
-    esac
-    for t in $miss; do
-        if spinner_run "$(L dp_installing "$t")" pkg_install "$priv" "$t" && { hash -r; has "$t"; }; then
-            printf '  %s%s%s\n' "$C_GRN" "$(L dp_ok "$t")" "$C_RST"
-        else
-            printf '  %s%s%s\n' "$C_YLW" "$(L dp_fail "$t")" "$C_RST"
-        fi
+    # shellcheck disable=SC2086
+    deps_install 0 $miss
+}
+
+# Is a SMART-capable (non-virtual) physical disk present?
+smart_wanted() {
+    [[ -f /.dockerenv || -f /run/.containerenv ]] && return 1
+    disk_rows | awk -F'\t' '$1!~/^(vd|xvd)/ && $4!~/QEMU|VBOX|VMware|Virtual|Msft|PersistentDisk|Elastic Block|Xen|Amazon/{f=1} END{exit !f}'
+}
+
+# tools the selected tests would like to use but are missing
+need_tools() {
+    local id t out=""
+    for id in "$@"; do
+        t=""
+        case $id in
+            net|speed|latency|ookla|gb) t=curl ;;
+            cpu|mem) t=sysbench ;;
+            io) t=fio ;;
+            disk) smart_wanted && t=smartctl ;;
+        esac
+        [[ -n $t ]] && ! has "$t" && [[ " $out " != *" $t "* ]] && out+="$t "
     done
-    hash -r
+    printf '%s' "${out% }"
+}
+
+# before a run: offer to install missing tools temporarily (removed on exit)
+auto_deps() {
+    (( NO_DEPS )) && return 0
+    local miss; miss=$(need_tools "$@")
+    [[ -z $miss ]] && return 0
+    [[ -z $PKG_MGR ]] && return 0
+    if (( ! ASSUME_YES )); then
+        if (( ! TTY_OK )); then warn "$(L dp_hint "$miss")"; return 0; fi
+        printf '\n  %s' "$(L dp_auto "$miss" "$(pkg_label)")"
+        [[ $(tty_read) != [nN] ]] || { echo; return 0; }
+        echo
+    fi
+    # shellcheck disable=SC2086
+    deps_install 1 $miss
+}
+
+# on exit: remove what this run installed (unless --keep-deps)
+deps_cleanup() {
+    (( ${#DEPS_NEW[@]} )) || return 0
+    (( KEEP_DEPS )) && { DEPS_NEW=(); return 0; }
+    local t list="${DEPS_NEW[*]}"
+    DEPS_NEW=()
+    printf '\n  %s%s%s\n' "$C_DIM" "$(L dp_removing "$list")" "$C_RST" >&2
+    local priv=$DEPS_PRIV
+    if [[ -n $priv ]]; then priv="$priv -n"; $priv true >/dev/null 2>&1 || { warn "$(L dp_rm_fail "$list")" >&2; return 0; }; fi
+    for t in $list; do pkg_remove "$priv" "$(tool_pkg "$t")" </dev/null || warn "$(L dp_rm_fail "$t")" >&2; done
     return 0
 }
 
@@ -967,17 +1070,66 @@ test_disk() {
     (( tot > 0 )) && kv "$(L k_disk_total)" "$(L v_used_of "$(human_bytes $((utot * 1024)))" "$(human_bytes $((tot * 1024)))")"
     local ino; ino=$(inode_usage); [[ -n $ino ]] && kv "$(L k_inode)" "$ino"
 
-    local rows n s r m t
+    local rows n s r m t sm=0 w rd poh smv any=0
+    has smartctl && sm=1
     rows=$(disk_rows)
     if [[ -n $rows ]]; then
         echo
-        tbl_head 12,12,12,30 "$(L th_disk)" "$(L th_size)" "$(L th_type)" "$(L th_model)"
+        if (( sm )); then
+            tbl_head 8,11,11,10,10,9,24 "$(L th_disk)" "$(L th_size)" "$(L th_type)" "$(L th_smart_w)" "$(L th_smart_r)" "$(L th_poh)" "$(L th_model)"
+        else
+            tbl_head 12,12,12,30 "$(L th_disk)" "$(L th_size)" "$(L th_type)" "$(L th_model)"
+        fi
         while IFS=$'\t' read -r n s r m; do
             if [[ $r == 0 ]]; then t=SSD; elif [[ $r == 1 ]]; then t=$(L v_hdd); else t="?"; fi
             if [[ $s =~ ^[0-9]+$ ]]; then s=$(human_bytes "$s"); else s="-"; fi
-            tbl_row "$n" "$s" "$t" "$m"
+            if (( sm )); then
+                smv=$(smart_info "$n"); IFS=$'\t' read -r w rd poh <<<"$smv"
+                [[ $w =~ ^[0-9]+$ ]] && { w=$(human_bytes "$w"); any=1; } || w="-"
+                [[ $rd =~ ^[0-9]+$ ]] && { rd=$(human_bytes "$rd"); any=1; } || rd="-"
+                [[ $poh =~ ^[0-9]+$ ]] && { poh="$poh h"; any=1; } || poh="-"
+                tbl_row "$n" "$s" "$t" "$w" "$rd" "$poh" "$m"
+            else
+                tbl_row "$n" "$s" "$t" "$m"
+            fi
         done <<<"$rows"
+        if (( sm && ! any )); then note "$(L nt_smart_none)"
+        elif (( ! sm )) && smart_wanted; then note "$(L nt_smart_hint)"; fi
     fi
+}
+
+# SMART: "bytes written \t bytes read \t power-on hours" for one disk ("-" when unknown).
+# smartctl handles NVMe and SATA alike; -n standby never wakes a sleeping HDD.
+smart_cmd() {
+    if (( $(id -u) == 0 )); then return 0
+    elif has sudo && sudo -n true 2>/dev/null; then printf 'sudo -n'
+    elif has doas && doas -n true 2>/dev/null; then printf 'doas -n'; fi
+}
+smart_info() {
+    local dev="/dev/$1" pre; pre=$(smart_cmd)
+    { $pre smartctl -a -n standby "$dev"; $pre smartctl -l devstat -n standby "$dev"; } </dev/null 2>/dev/null | awk '
+        function num(v) { gsub(/[^0-9]/, "", v); return v + 0 }
+        function raw(v) { sub(/[^0-9].*/, "", v); return v + 0 }
+        /^Sector Size/ { for (i = 1; i <= NF; i++) if ($i == "bytes") { ss = $(i - 1) + 0; break } }
+        /^Data Units Written:/ { nw = num($4) * 512000 }
+        /^Data Units Read:/    { nr = num($4) * 512000 }
+        /^Power On Hours:/     { h = num($4) }
+        /^ *9 Power_On_Hours/  { if (!h) h = raw($10) }
+        /Accumulated power on time, hours:minutes/ { split($NF, a, ":"); if (!h) h = a[1] + 0 }
+        $1 ~ /^0x/ && /Logical Sectors Written/ { dw = $4 + 0 }
+        $1 ~ /^0x/ && /Logical Sectors Read/    { dr = $4 + 0 }
+        $1 ~ /^0x/ && /Power-on Hours/          { if (!h) h = $4 + 0 }
+        /^ *24[12] / {
+            m = (ss > 0) ? ss : 512
+            if ($2 ~ /32MiB/) m = 33554432; else if ($2 ~ /GiB/) m = 1073741824
+            else if ($2 ~ /MiB/) m = 1048576; else if ($2 ~ /GB/) m = 1000000000
+            if ($1 == 241) aw = raw($10) * m; else ar = raw($10) * m
+        }
+        END {
+            s = (ss > 0) ? ss : 512
+            w = dw ? dw * s : (nw ? nw : aw); r = dr ? dr * s : (nr ? nr : ar)
+            printf "%s\t%s\t%s\n", (w ? sprintf("%.0f", w) : "-"), (r ? sprintf("%.0f", r) : "-"), (h ? sprintf("%.0f", h) : "-")
+        }'
 }
 
 # =============================================================================
@@ -1208,7 +1360,7 @@ test_io() {
         local i w r tw=0 tr=0 b=$((512 * 1048576))
         for i in 1 2 3; do
             w=$(spinner_run "$(L sp_dd "$i")" rate_of "$b" disk_write "$f" 512)
-            sync; echo 3 >/proc/sys/vm/drop_caches 2>/dev/null
+            sync; [[ -w /proc/sys/vm/drop_caches ]] && { echo 3 >/proc/sys/vm/drop_caches; } 2>/dev/null
             r=$(rate_of "$b" disk_read "$f")
             rm -f "$f"
             kv "$(L k_run "$i")" "$(L v_wr "$(human_rate "${w:-0}")" "$(human_rate "${r:-0}")")"
@@ -1226,19 +1378,19 @@ test_io() {
 # =============================================================================
 LAT_TARGETS=(
     "Cloudflare Anycast|1.1.1.1"
-    "Google DNS|8.8.8.8"
-    "@loc_taipei|www.hinet.net"
-    "@loc_tokyo|speedtest.tokyo2.linode.com"
-    "@loc_sg|speedtest.singapore.linode.com"
-    "@loc_fra|speedtest.frankfurt.linode.com"
-    "@loc_lon|speedtest.london.linode.com"
-    "@loc_fre|speedtest.fremont.linode.com"
-    "@loc_nwk|speedtest.newark.linode.com"
+    "Google DNS|dns.google"
+    "@loc_taipei|speed.hinet.net"
+    "@loc_tokyo|hnd-jp-ping.vultr.com"
+    "@loc_sg|sgp-ping.vultr.com"
+    "@loc_fra|fra-de-ping.vultr.com"
+    "@loc_lon|lon-gb-ping.vultr.com"
+    "@loc_fre|sjo-ca-us-ping.vultr.com"
+    "@loc_nwk|nj-us-ping.vultr.com"
 )
 tcp_ms() {
     local best="" i t
     for i in 1 2 3; do
-        t=$(curl -s -o /dev/null -m 4 -w '%{time_connect}' "http://$1/" 2>/dev/null)
+        t=$(curl -s -o /dev/null --connect-timeout 4 -m 5 -w '%{time_connect}' "https://$1/" 2>/dev/null)
         [[ -z $t || $t == 0.000000 ]] && continue
         t=$(awk -v t="$t" 'BEGIN{printf "%.1f", t*1000}')
         if [[ -z $best ]] || awk -v a="$t" -v b="$best" 'BEGIN{exit !(a<b)}'; then best=$t; fi
@@ -1305,26 +1457,25 @@ export_html() {
 :root{--bg:#0f1419;--card:#171d24;--line:#26303b;--fg:#d8dee6;--mut:#8593a3;--acc:#4fb3ff;--ok:#5fd38d}
 @media (prefers-color-scheme:light){:root{--bg:#f4f6f9;--card:#fff;--line:#e3e8ee;--fg:#1c2430;--mut:#66727f;--acc:#0a6fd6;--ok:#1a8f4c}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system,"Segoe UI","Noto Sans TC","Noto Sans SC","PingFang TC",sans-serif}
-header{padding:28px 24px 8px;max-width:1100px;margin:auto}
+header{padding:28px 24px 8px;max-width:1360px;margin:auto}
 h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:var(--acc)}
 .meta{color:var(--mut);font-size:13px;margin-top:4px}
-nav{max-width:1100px;margin:12px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:6px}
+nav{max-width:1360px;margin:12px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:6px}
 nav a{font-size:12.5px;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--card)}
 nav a:hover{border-color:var(--acc);color:var(--acc)}
-main{max-width:1100px;margin:auto;padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto}
-section.wide{grid-column:1/-1}
+main{max-width:1360px;margin:auto;padding:16px 24px 40px;column-width:600px;column-gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;display:inline-block;width:100%;margin:0 0 16px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
 h2{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:6px}
 td,th{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 table.kv td:first-child{color:var(--mut);white-space:nowrap;width:38%}
 table.grid th{color:var(--mut);font-weight:600;white-space:nowrap}
-table.grid td{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.grid td{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .note{color:var(--mut);font-size:12px;margin:8px 0 0}
 .ok{color:var(--ok)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:30px}
-@media (max-width:540px){main{grid-template-columns:1fr}}
+@media print{body{background:#fff}section{box-shadow:none}}
 </style></head><body>
 <header><h1><span>${PROG}</span> $(L html_title)</h1>
 <div class="meta">$(L html_host): ${host} · $(L html_mode): $(L "$MODE_KEY") · $(L html_time): ${ts} · v${VERSION}</div></header>
@@ -1336,7 +1487,7 @@ EOF
     function esc(s){gsub(/&/,"\\&amp;",s);gsub(/</,"\\&lt;",s);gsub(/>/,"\\&gt;",s);return s}
     function closetbl(){ if(intbl){print "</table>"; intbl=0} }
     function closesec(){ closetbl(); if(insec){print "</section>"; insec=0} }
-    $1=="S"{ closesec(); cls=($2=="disk"||$2=="latency"||$2=="io"||$2=="net")?" class=\"wide\"":"";
+    $1=="S"{ closesec(); cls="";
              printf "<section id=\"%s\"%s><h2>%s</h2>\n",$2,cls,esc($3); insec=1; next }
     $1=="K"{ if(intbl!=1){closetbl(); print "<table class=\"kv\">"; intbl=1}
              v=esc($4); if(v ~ /✔|Mbps|Gbps|MB\/s|GB\/s|MiB\/sec|events\/s/) v="<span class=\"ok\">" v "</span>";
@@ -1421,6 +1572,7 @@ EOF
 
 run_tests() {
     local ids=("$@") start id k
+    auto_deps "${ids[@]}"
     : >"$RESULT_FILE"
     start=$(now)
     cls
@@ -1576,7 +1728,7 @@ page_settings() {
 usage() {
     printf '%s v%s - %s\n\n%s\n' "$PROG" "$VERSION" "$(L tagline)" "$(L u_usage)"
     local k
-    for k in u_none u_q u_f u_t u_o u_m u_d u_L u_i u_y u_n u_l u_h; do
+    for k in u_none u_q u_f u_t u_o u_m u_d u_L u_i u_k u_nd u_y u_n u_l u_h; do
         if [[ $k == u_q ]]; then printf '  %s\n' "$(L u_q "${QUICK_SET[*]}")"
         elif [[ $k == u_f ]]; then printf '  %s\n' "$(L u_f "${FULL_SET[*]}")"
         else printf '  %s\n' "$(L "$k")"; fi
@@ -1601,6 +1753,8 @@ main() {
             -d|--dir)   IO_DIR="${2:-}"; shift ;;
             -L|--lang)  shift ;;
             -i|--install-deps) deps=1 ;;
+            -k|--keep-deps) KEEP_DEPS=1 ;;
+            --no-deps)  NO_DEPS=1 ;;
             -y|--yes)   ASSUME_YES=1 ;;
             -n|--no-pager) PAGER=0 ;;
             -l|--list)  for id in "${TEST_IDS[@]}"; do printf '  %-8s %s - %s\n' "$id" "$(pad "$(L "n_$id")" 16)" "$(L "d_$id")"; done; exit 0 ;;
